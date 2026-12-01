@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+<Base title="Projects" description="Things I have built">
+  <h1>Projects</h1>
+  {site.projects.map((p) => (
+    <div class="card">
+      <a href={p.url}><strong>{p.name}</strong></a>
+      <p>{p.description}</p>
+      <div>{p.tags.map((t) => <span class="tag">{t}</span>)}</div>
+    </div>
+  ))}
+</Base>

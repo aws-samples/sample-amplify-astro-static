@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+<Base title="About" description={`About ${site.name}`}>
+  <h1>About</h1>
+  <p>{site.bio}</p>
+  <p>
+    Find me on <a href={site.links.github}>GitHub</a> and
+    <a href={site.links.linkedin}>LinkedIn</a>.
+  </p>
+</Base>

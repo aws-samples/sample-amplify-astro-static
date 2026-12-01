@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { posts: CollectionEntry<'posts'>[] }
+const { posts } = Astro.props;
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+<ul class="posts">
+  {posts.map((p) => (
+    <li>
+      <a class="title" href={`/blog/${p.id}/`}>{p.data.title}</a>
+      <div class="muted">{fmt(p.data.date)}</div>
+      <div>{p.data.description}</div>
+      <div>{p.data.tags.map((t) => <span class="tag">{t}</span>)}</div>
+    </li>
+  ))}
+</ul>
